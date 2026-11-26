@@ -51,6 +51,9 @@ EXTRA_ICONS = '''
     <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></symbol>
     <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></symbol>
     <symbol id="i-log-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
     <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
 '''
 
@@ -237,6 +240,100 @@ def phone_tour(label, steps, caption):
             f'<div class="tour-shots">{"".join(imgs)}'
             f'<button type="button" class="tour-zoom" aria-label="Ampliar la pantalla">{ic("expand")}<span>Ampliar</span></button></div></div>'
             f'<figcaption class="tour-cap">{caption}</figcaption></figure></div>')
+
+
+def chatbot_demo():
+    """SAMAN HC · asistente virtual (chatbot en desarrollo): conversación ilustrativa que se anima sola y
+    deja probar consultas de ejemplo. Los guiones van en <template>; main.js los reproduce ([data-chatbot]).
+    Las fechas (data-d = días desde hoy, en día hábil) las calcula el JS; aquí va un texto de respaldo."""
+    def m(kind, html):
+        return f'<div class="msg {kind}">{html}</div>'
+
+    def chip(key, icon, label):
+        return f'<button type="button" class="cb-chip" data-q="{key}" disabled>{ic(icon)}<span>{label}</span></button>'
+
+    scripts = {
+        'intro': [
+            m('bot', '¡Hola! Soy el asistente virtual de SAMAN HC. Te ayudo a consultar tus <b>citas</b> y tus <b>órdenes médicas</b>.'),
+            m('bot', 'Para proteger tu información, primero confirma tu identidad.'),
+            m('me', 'CC ••• ••• 4821'),
+            m('bot ok', f'{ic("shield-check")}<span>Identidad confirmada. ¿Qué quieres consultar?</span>'),
+        ],
+        'cita': [
+            m('me', '¿Cuándo es mi próxima cita?'),
+            m('bot rich',
+              '<div class="cb-card"><div class="cb-card-top">'
+              f'<span class="cb-cico">{ic("calendar")}</span><div><small>Próxima cita</small><b>Medicina interna</b></div>'
+              '<em class="cb-st ok">Confirmada</em></div><ul class="cb-rows">'
+              f'<li>{ic("calendar")}<span data-d="6">miércoles, 2 de diciembre</span></li>'
+              f'<li>{ic("clock")}<span>9:30 a. m.</span></li>'
+              f'<li>{ic("map-pin")}<span>Sede principal · consultorio 204</span></li></ul></div>'),
+            m('bot', 'Recuerda llegar 15 minutos antes con tu documento de identidad.'),
+        ],
+        'ordenes': [
+            m('me', '¿Qué órdenes médicas tengo?'),
+            m('bot', 'Tienes <b>3 órdenes activas</b>:'),
+            m('bot rich',
+              '<div class="cb-card"><ul class="cb-list">'
+              f'<li><span class="cb-lico lab">{ic("flask")}</span><div><b>Hemograma completo</b><small>Laboratorio clínico</small></div><em class="cb-st ok">Vigente</em></li>'
+              f'<li><span class="cb-lico img">{ic("scan")}</span><div><b>Radiografía de tórax</b><small>Imagenología</small></div><em class="cb-st warn">Por programar</em></li>'
+              f'<li><span class="cb-lico med">{ic("pill")}</span><div><b>Losartán 50 mg</b><small>Medicamento · 1 tableta al día</small></div><em class="cb-st info">Activa</em></li>'
+              '</ul></div>'),
+        ],
+        'agenda': [
+            m('me', '¿Qué citas tengo programadas?'),
+            m('bot', 'Tienes <b>2 citas programadas</b>:'),
+            m('bot rich',
+              '<div class="cb-card"><ul class="cb-list">'
+              '<li><span class="cb-date"><b data-d="6" data-f="day">2</b><small data-d="6" data-f="mon">dic</small></span>'
+              '<div><b>Medicina interna</b><small>9:30 a. m. · consultorio 204</small></div><em class="cb-st ok">Confirmada</em></li>'
+              '<li><span class="cb-date"><b data-d="20" data-f="day">16</b><small data-d="20" data-f="mon">dic</small></span>'
+              '<div><b>Nutrición</b><small>2:00 p. m. · consultorio 112</small></div><em class="cb-st ok">Confirmada</em></li>'
+              '</ul></div>'),
+        ],
+    }
+    tpls = ''.join(f'<template data-step="{k}">{"".join(v)}</template>' for k, v in scripts.items())
+    # sin JS se ve la conversación inicial y la primera consulta, ya resueltas
+    static = ''.join(scripts['intro'] + scripts['cita'])
+    return (
+        '<div class="cb-visual" data-reveal style="--d:.1s">'
+        f'<div class="cb-float cb-fa" aria-hidden="true"><span>{ic("link")}</span><div><b>Con los datos de SAMAN HC</b><small>Citas y órdenes de la historia clínica</small></div></div>'
+        f'<div class="cb-float cb-fb" aria-hidden="true"><span>{ic("smartphone")}</span><div><b>Sin llamadas ni filas</b><small>El paciente consulta cuando lo necesita</small></div></div>'
+        '<div class="cb-chat" data-chatbot>'
+        f'<div class="cb-head"><span class="cb-ava">{ic("bot")}</span>'
+        '<div><b>Asistente SAMAN HC</b><small><i aria-hidden="true"></i>Prototipo · en desarrollo</small></div>'
+        f'<button type="button" class="cb-replay" aria-label="Repetir la demostración" title="Repetir la demostración">{ic("refresh")}</button></div>'
+        f'<div class="cb-body" role="log" aria-live="polite" aria-label="Conversación de ejemplo con el asistente virtual">{static}</div>'
+        '<div class="cb-foot"><span class="cb-hint">Consultas de ejemplo</span>'
+        '<div class="cb-chips" role="group" aria-label="Consultas de ejemplo">'
+        + chip('cita', 'calendar', 'Mi próxima cita')
+        + chip('ordenes', 'file-text', 'Mis órdenes médicas')
+        + chip('agenda', 'clock', 'Citas programadas')
+        + '</div>'
+        f'<div class="cb-input" aria-hidden="true"><span class="cb-text">Escribe tu consulta…</span><span class="cb-send">{ic("arrow-up")}</span></div>'
+        f'</div>{tpls}</div>'
+        '<p class="cb-note">Conversación ilustrativa con datos ficticios.</p></div>')
+
+
+def chatbot_section():
+    steps = [('done', 'Concepto', 'Listo'), ('now', 'Desarrollo', 'En curso'), ('next', 'Lanzamiento', 'Próximamente')]
+    road = ''.join(
+        f'<li class="is-{s}"><i aria-hidden="true">{ic("check") if s == "done" else ""}</i><b>{t}</b><small>{d}</small></li>'
+        for s, t, d in steps)
+    return (
+        '<section class="cb-section" id="asistente-virtual"><div class="panel-dark"><div class="panel-glow cta" aria-hidden="true"></div>'
+        '<div class="container cb-grid"><div class="cb-copy">'
+        '<span class="pill pill-dark pill-dev" data-reveal>Asistente virtual · en desarrollo</span>'
+        '<h2 data-reveal style="--d:.06s">Citas y órdenes, <span class="hl-y">a un mensaje de distancia</span></h2>'
+        '<p data-reveal style="--d:.12s">Estamos desarrollando el asistente virtual de SAMAN HC: un chatbot para que tus pacientes consulten sus citas y sus órdenes médicas en una conversación, con la información que ya está en la historia clínica.</p>'
+        '<ul class="cb-feats" data-reveal style="--d:.16s">'
+        f'<li><span class="cb-fi">{ic("calendar")}</span><div><b>Citas</b><small>Fecha, hora, especialidad y lugar de las próximas citas.</small></div></li>'
+        f'<li><span class="cb-fi">{ic("file-text")}</span><div><b>Órdenes médicas</b><small>Laboratorios, imágenes y medicamentos ordenados, con su estado.</small></div></li>'
+        f'<li><span class="cb-fi">{ic("shield-check")}</span><div><b>Información protegida</b><small>El paciente confirma su identidad antes de ver sus datos.</small></div></li>'
+        '</ul>'
+        f'<div class="cb-road" data-reveal style="--d:.2s"><span class="cb-road-label">Estado del proyecto</span><ol>{road}</ol></div>'
+        f'<div data-reveal style="--d:.24s">{btn("Quiero que me avisen", "contacto.html", "yellow")}</div>'
+        f'</div>{chatbot_demo()}</div></div></section>')
 
 
 def _png_size(img):
@@ -964,7 +1061,7 @@ add('saman-rips.html', 'Saman RIPS/RDA | RIPS y RDA · Resolución 2275 · SIO',
 HC_IHCE = 'assets/img/cert/ihce-reconocimiento.webp'
 HC_IHCE_CAP = 'Reconocimiento del Ministerio de Salud y Protección Social (IHCE) a Soluciones Integrales de Oficina SIO S.A.S. · 17 de abril de 2026'
 add('saman-hc.html', 'SAMAN HC | Historia clínica electrónica · SIO',
-    'Historia clínica electrónica de SIO: triage, signos vitales, diagnósticos, órdenes médicas, evolución SOAP, escalas de riesgo, SAMAN HC móvil e interoperabilidad con el Ministerio de Salud (IHCE). Parte de la suite SAMAN SOLUTION.',
+    'Historia clínica electrónica de SIO: triage, signos vitales, diagnósticos, órdenes médicas, evolución SOAP, escalas de riesgo, SAMAN HC móvil, asistente virtual para pacientes (en desarrollo) e interoperabilidad con el Ministerio de Salud (IHCE). Parte de la suite SAMAN SOLUTION.',
     'soluciones',
     hero(dict(
         crumbs=crumbs_sol('Saman HC'),
@@ -1034,6 +1131,7 @@ add('saman-hc.html', 'SAMAN HC | Historia clínica electrónica · SIO',
          'hc-movil-resultados.jpg'),
     ], 'Pantallas reales de SAMAN HC móvil. Haz clic en la pantalla para ampliarla.')
     + '</div></section>'
+    + chatbot_section()
     + section(split(
         'Reconocimiento', 'Reconocidos por el <span class="hl">Ministerio de Salud</span>',
         ['El Ministerio de Salud y Protección Social reconoció a SIO por su aporte en la validación de la conformidad técnica de las operaciones del ciclo de vida del Resumen Digital de Atención (RDA) del paciente y de consulta externa, en el software Sio Salud, módulo Historia Clínica, dentro del proyecto de Interoperabilidad de la Historia Clínica Electrónica (IHCE).',

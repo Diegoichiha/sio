@@ -63,7 +63,13 @@ Botón fijo abajo a la derecha en todas las páginas (`src/partials/footer.html`
 - **SAMAN HC móvil**: sección `#hc-movil` en `saman-hc` con un recorrido dentro de un celular (`phone_tour()` en build.py, estilos `.tour.is-phone`). Pantallas `hc-movil-*.jpg` sacadas de los 4 videos de la carpeta «SAMAN HC MÓVIL» del Drive: solo pantallas sin datos de pacientes (menú, evolución SOAP, orden médica, monitoreo hemodinámico, resultados clínicos) y se retiró el control flotante de la grabadora de pantalla. Los videos traen censos con nombres de pacientes y médicos: no se usaron.
 - **Nosotros**: el bloque «Tecnología que respalda tu operación» pasó justo debajo del hero.
 
+## Asistente virtual de SAMAN HC (2026-11-26)
+- Sección `#asistente-virtual` en `saman-hc` (después de SAMAN HC móvil): chatbot **en desarrollo** para que los pacientes consulten sus citas y sus órdenes médicas. `chatbot_section()` / `chatbot_demo()` en build.py, estilos `.cb-*`, lógica `[data-chatbot]` en main.js.
+- La ventana de chat es una **demostración ilustrativa con datos ficticios**: se anima sola al verla (saludo → validación de identidad → próxima cita → órdenes) y luego deja probar las consultas de ejemplo; el botón de la cabecera la repite. Los guiones están en `<template data-step>` dentro de `chatbot_demo()`; las fechas se calculan desde el día de visita (siempre días hábiles), para que nunca se vean vencidas. Con «movimiento reducido» se muestra sin animación.
+- «Estado del proyecto»: Concepto (listo) → Desarrollo (en curso) → Lanzamiento (próximamente).
+
 ## Pendientes de validar con SIO
+- Asistente virtual de SAMAN HC: canal (web, WhatsApp, app), nombre del asistente, fecha estimada de lanzamiento y si la validación de identidad y los estados de las órdenes que muestra la demo corresponden a lo que se está construyendo.
 - WhatsApp: `+57 318 506 7331` (dato del sitio anterior; el doc nuevo solo trae el teléfono 300 677 0106).
 - SAMAN HC / HCM / FCA: por los logos y pantallas son Historia Clínica, Sistemas de gestión de recursos humanos y Financiero-Contable-Administrativo; confirmar si tendrán página propia (el cliente confirmó que tienen landing independiente: `saman-hc`, `saman-fca`, `saman-hcm`; la interna de SAMAN SOLUTION es la suite: explorador con la pantalla y la información de cada Saman; HCM ya tiene recorrido y explorador de nómina con pantallas reales del video de FCA).
 - Saman Soft → pestaña «Documento soporte» reutiliza la captura de Documentos con movimiento: falta la captura de la ventana propia. La home aún dice «10 años de conservación documental» (dato del doc INFORMACIÓN) mientras Soft ahora dice «según la vigencia del contrato»: confirmar.

@@ -444,6 +444,116 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTabs);
   });
 
+  /* ---------- SAMAN HC · demostración del asistente virtual (chatbot en desarrollo) ----------
+     Reproduce los guiones de <template data-step>: escribe el mensaje del paciente en la caja,
+     muestra "escribiendo…" antes de cada respuesta y deja probar las consultas de ejemplo. */
+  $$('[data-chatbot]').forEach(cb => {
+    const body = $('.cb-body', cb), input = $('.cb-input', cb), text = $('.cb-text', cb), hint = $('.cb-hint', cb);
+    const chips = $$('.cb-chip', cb);
+    const placeholder = text.textContent;
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    let token = 0, busy = false, userTook = false;
+
+    // fechas relativas a hoy (siempre en día hábil) para que la demo nunca muestre fechas pasadas
+    const fLong = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
+    const fMon = new Intl.DateTimeFormat('es-CO', { month: 'short' });
+    const dayFrom = n => {
+      const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n);
+      while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+      return d;
+    };
+    const fillDates = root => $$('[data-d]', root).forEach(el => {
+      const d = dayFrom(+el.dataset.d), f = el.dataset.f;
+      el.textContent = f === 'day' ? d.getDate() : f === 'mon' ? fMon.format(d).replace('.', '') : fLong.format(d);
+    });
+    const toEnd = () => body.scrollTo({ top: body.scrollHeight, behavior: reduceMotion ? 'auto' : 'smooth' });
+    const setChips = on => chips.forEach(c => { c.disabled = !on; });
+    const resetInput = () => { text.textContent = placeholder; input.classList.remove('is-typing'); };
+
+    async function typeInto(str, t) {
+      input.classList.add('is-typing');
+      for (let i = 1; i <= str.length; i++) {
+        if (t !== token) return false;
+        text.textContent = str.slice(0, i);
+        await wait(26 + Math.random() * 34);
+      }
+      await wait(320);
+      return t === token;
+    }
+
+    async function play(key, t, instant) {
+      const tpl = $(`template[data-step="${key}"]`, cb);
+      for (const n of tpl.content.children) {
+        if (t !== token) return;
+        const el = n.cloneNode(true);
+        fillDates(el);
+        if (!instant) {
+          if (el.classList.contains('me')) {
+            if (!await typeInto(el.textContent.trim(), t)) return;
+            resetInput();
+          } else {
+            const dots = document.createElement('div');
+            dots.className = 'cb-typing'; dots.setAttribute('aria-hidden', 'true'); dots.innerHTML = '<i></i><i></i><i></i>';
+            body.append(dots); toEnd();
+            await wait(clamp(el.textContent.length * 15, 700, 1500));
+            dots.remove();
+            if (t !== token) return;
+          }
+        }
+        body.append(el); toEnd();
+        if (!instant) await wait(el.classList.contains('me') ? 380 : 520);
+      }
+    }
+
+    async function ask(key) {
+      if (busy) return;
+      const t = token;
+      busy = true; setChips(false); cb.classList.remove('is-invite');
+      await play(key, t, reduceMotion);
+      if (t !== token) return;
+      busy = false; setChips(true);
+      const c = chips.find(x => x.dataset.q === key);
+      if (c) c.classList.add('is-done');
+      if (userTook) cb.classList.add('is-invite');
+    }
+
+    async function start() {
+      const t = ++token;
+      body.textContent = ''; resetInput();
+      chips.forEach(c => c.classList.remove('is-done'));
+      cb.classList.remove('is-invite');
+      busy = true; setChips(false); hint.textContent = 'Consultas de ejemplo';
+      await play('intro', t, reduceMotion);
+      if (t !== token) return;
+      busy = false; setChips(true);
+      if (reduceMotion) { await ask('cita'); hint.textContent = 'Toca una consulta para probarla'; cb.classList.add('is-invite'); return; }
+      // demostración automática: dos consultas; luego la persona prueba las demás
+      for (const k of ['cita', 'ordenes']) {
+        await wait(1500);
+        if (t !== token || userTook) return;
+        await ask(k);
+      }
+      if (t !== token || userTook) return;
+      hint.textContent = 'Toca una consulta para probarla';
+      cb.classList.add('is-invite');
+    }
+
+    chips.forEach(c => c.addEventListener('click', () => {
+      userTook = true;
+      hint.textContent = 'Toca una consulta para probarla';
+      ask(c.dataset.q);
+    }));
+    $('.cb-replay', cb).addEventListener('click', () => { userTook = false; busy = false; start(); });
+
+    body.textContent = '';
+    if ('IntersectionObserver' in window) {
+      const cio = new IntersectionObserver(entries => {
+        if (entries.some(en => en.isIntersecting)) { cio.disconnect(); start(); }
+      }, { threshold: 0.35 });
+      cio.observe(cb);
+    } else start();
+  });
+
   /* ---------- WhatsApp flotante: se abre un momento al cargar para invitar a escribir ---------- */
   const wa = $('.wa-float');
   if (wa && !reduceMotion) {
