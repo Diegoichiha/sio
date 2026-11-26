@@ -56,10 +56,17 @@ Peso visual: SAMAN SOLUTION (la suite que integra todos los aplicativos: panel o
 ## WhatsApp flotante
 Botón fijo abajo a la derecha en todas las páginas (`src/partials/footer.html`, estilos `.wa-float`): círculo amarillo con el ícono sobre píldora azul corporativa, anillo pulsante y etiqueta "¿Hablamos?" que se abre al pasar el mouse y unos segundos al cargar. Enlaza a `https://wa.me/573185067331` con un mensaje inicial; cambiar el número/mensaje en esa línea del partial.
 
+## Correcciones del cliente, vol. 2 (2026-11-26)
+- **Subsistemas de SAMAN SOLUTION** (infografía del cliente): Asistencial → SAMAN HC; Administrativo, financiero y contable → SAMAN FCA; Documentos electrónicos → Saman Soft; RIPS y RDA → Saman RIPS/RDA; Calidad en salud → Health SQ; Talento humano → SAMAN HCM. Actualizados el hub de la home (y de SAMAN SOLUTION) con el logo de cada aplicativo y su enlace, las tarjetas «Todo lo que cubre cada subsistema» (con logos), las cifras, la FAQ y los textos de Soluciones y Nosotros. Ya no existen los subsistemas «Comercial» ni «Análisis y reportes».
+- **Saman RIPS/RDA**: nuevo nombre y logo (`logo-saman-rips.png`, del Drive «Recurso 2.png»); el logo es más cuadrado y tiene reglas de alto propias en CSS. La landing menciona el RDA solo en texto: no hay pantallas del RDA dentro de Saman RIPS/RDA (las de RDA que hay son de SAMAN HC).
+- **Soporte en el menú**: sin recuadro, solo el punto verde (también en el menú móvil); al estar en la página toma la píldora amarilla como las demás.
+- **SAMAN HC móvil**: sección `#hc-movil` en `saman-hc` con un recorrido dentro de un celular (`phone_tour()` en build.py, estilos `.tour.is-phone`). Pantallas `hc-movil-*.jpg` sacadas de los 4 videos de la carpeta «SAMAN HC MÓVIL» del Drive: solo pantallas sin datos de pacientes (menú, evolución SOAP, orden médica, monitoreo hemodinámico, resultados clínicos) y se retiró el control flotante de la grabadora de pantalla. Los videos traen censos con nombres de pacientes y médicos: no se usaron.
+- **Nosotros**: el bloque «Tecnología que respalda tu operación» pasó justo debajo del hero.
+
 ## Pendientes de validar con SIO
 - WhatsApp: `+57 318 506 7331` (dato del sitio anterior; el doc nuevo solo trae el teléfono 300 677 0106).
 - SAMAN HC / HCM / FCA: por los logos y pantallas son Historia Clínica, Sistemas de gestión de recursos humanos y Financiero-Contable-Administrativo; confirmar si tendrán página propia (el cliente confirmó que tienen landing independiente: `saman-hc`, `saman-fca`, `saman-hcm`; la interna de SAMAN SOLUTION es la suite: explorador con la pantalla y la información de cada Saman; HCM ya tiene recorrido y explorador de nómina con pantallas reales del video de FCA).
-- SAMAN HC móvil: el cliente enviará la información (irá dentro de SAMAN HC). Saman Soft → pestaña «Documento soporte» reutiliza la captura de Documentos con movimiento: falta la captura de la ventana propia. La home aún dice «10 años de conservación documental» (dato del doc INFORMACIÓN) mientras Soft ahora dice «según la vigencia del contrato»: confirmar.
+- Saman Soft → pestaña «Documento soporte» reutiliza la captura de Documentos con movimiento: falta la captura de la ventana propia. La home aún dice «10 años de conservación documental» (dato del doc INFORMACIÓN) mientras Soft ahora dice «según la vigencia del contrato»: confirmar.
 - Trabaja con nosotros: no hay vacantes cargadas (muestra "Por ahora no tenemos vacantes") y el correo de hojas de vida es `mercadeo@sio.com.co`; confirmar el de talento humano.
 - Mockup del producto: es ilustrativo (datos de ejemplo). Reemplazar por capturas reales de SAMAN SOLUTION.
 - Logos de clientes: recortados de una imagen de 1024 px; pedir originales vectoriales/alta resolución.

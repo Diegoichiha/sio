@@ -169,7 +169,7 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.style.setProperty('--c', n.style.getPropertyValue('--c'));
-        b.innerHTML = '<i></i>' + n.textContent.trim();
+        b.innerHTML = '<i></i>' + (n.dataset.name || n.textContent.trim());
         b.addEventListener('click', () => { stopAuto(); select(ni); });
         box.appendChild(b);
       });
@@ -306,7 +306,8 @@
       subCards.forEach(c => {
         const body = $('.sub-body', c);
         const cs = getComputedStyle(body);
-        const need = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+        const logo = $('.sub-logo', c);
+        const need = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + (logo ? logo.offsetHeight + 22 : 0)
           + $('.sub-head', c).offsetHeight + 16 /* separación al abrir */ + $('.sub-list', c).scrollHeight;
         max = Math.max(max, need);
       });

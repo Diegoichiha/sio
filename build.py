@@ -151,14 +151,15 @@ def h_timeline(pill, h2, p, items):
 def sub_cards(subs):
     """Cards con imagen de fondo + overlay azul SIO. Estado inactivo: ícono y título abajo.
     Hover: los bullets aparecen de abajo hacia arriba y el overlay se refuerza.
-    subs: (color, icono, titulo, [bullets], imagen, posición)"""
+    subs: (color, icono, titulo, [bullets], imagen, posición[, logo, nombre del aplicativo])"""
     out = []
-    for color, icon, title, items, img, pos in subs:
+    for color, icon, title, items, img, pos, *app in subs:
         lis = ''.join(f'<li style="--i:{k}">{t}</li>' for k, t in enumerate(items))
+        logo = (f'<span class="sub-logo"><img src="assets/img/{app[0]}" alt="{app[1]}" loading="lazy"></span>' if app else '')
         out.append(
             f'<article class="sub-card" style="--c:{color}" tabindex="0">'
             f'<img class="sub-bg" src="assets/img/{img}" alt="" loading="lazy" style="--pos:{pos}">'
-            '<span class="sub-shade" aria-hidden="true"></span>'
+            '<span class="sub-shade" aria-hidden="true"></span>' + logo +
             f'<div class="sub-body"><div class="sub-head"><span class="f-ico">{ic(icon)}</span><h3>{title}</h3></div>'
             f'<div class="sub-list-wrap"><ul class="sub-list">{lis}</ul></div></div>'
             '</article>')
@@ -222,6 +223,20 @@ def tour(label, steps, caption, ratio=None, compact=False):
     cls = (' is-natural' if ratio else '') + (' is-compact' if compact else '')
     attrs = f' style="--ar:{ratio}"' if ratio else ''
     return _tour_shell(label, steps[0][1], tabs, ''.join(imgs), caption, cls, attrs)
+
+
+def phone_tour(label, steps, caption):
+    """Recorrido por pantallas de una app móvil dentro de un celular. steps: (icono, título, texto, imagen)"""
+    tabs, imgs = [], []
+    for i, (icon, title, text, img) in enumerate(steps):
+        tabs.append(_tour_tab(i, icon, title, text, label))
+        imgs.append(f'<img class="{"is-on" if i == 0 else ""}" src="assets/img/shots/{img}" alt="{label}: {title}" width="810" height="1266" loading="lazy">')
+    return ('<div class="tour is-phone is-compact" data-tour>'
+            f'<div class="tour-tabs" role="tablist" aria-label="Recorrido por {label}" data-reveal>{"".join(tabs)}</div>'
+            '<figure class="tour-stage" data-reveal style="--d:.1s"><div class="phone"><span class="phone-cam" aria-hidden="true"></span>'
+            f'<div class="tour-shots">{"".join(imgs)}'
+            f'<button type="button" class="tour-zoom" aria-label="Ampliar la pantalla">{ic("expand")}<span>Ampliar</span></button></div></div>'
+            f'<figcaption class="tour-cap">{caption}</figcaption></figure></div>')
 
 
 def _png_size(img):
@@ -321,7 +336,7 @@ SOL = {
     'saman-solution':          dict(name='SAMAN SOLUTION', tag='Gestión hospitalaria', desc='La suite que integra todos los aplicativos SAMAN.', img='hero/solution.jpg', icon='hospital'),
     'saman-soft':              dict(name='Saman Soft', tag='Documentos electrónicos · DIAN', desc='Facturación y nómina electrónica en la nube.', img='bg/soft.jpg', icon='receipt', logo='logo-saman-soft.png'),
     'health-sq':               dict(name='Health SQ', tag='Calidad en salud · SOGC', desc='Habilitación, acreditación, seguridad e indicadores.', img='bg/health.jpg', icon='clipboard-check', logo='logo-health-sq.png'),
-    'saman-rips':              dict(name='Saman RIPS', tag='RIPS · Resolución 2275', desc='RIPS automáticos, seguros y sin errores.', img='bg/rips.jpg', icon='file-text', logo='logo-saman-rips.png'),
+    'saman-rips':              dict(name='Saman RIPS/RDA', tag='RIPS y RDA · Resolución 2275', desc='RIPS automáticos y sin errores, junto con el RDA.', img='bg/rips.jpg', icon='file-text', logo='logo-saman-rips.png'),
     'saman-hc':                dict(name='Saman HC', tag='Historia clínica electrónica', desc='Del triage a la interoperabilidad, en una sola historia clínica.', img='stock/sub-asistencial.jpg', icon='heart-pulse', logo='logo-saman-hc.png'),
     'saman-fca':               dict(name='Saman FCA', tag='Financiero · Contable · Administrativo', desc='Activos, cartera, nómina, compras y tesorería.', img='stock/sub-financiero.jpg', icon='wallet', logo='logo-saman-fca.png'),
     'saman-hcm':               dict(name='Saman HCM', tag='Gestión de recursos humanos', desc='Talento humano y nómina integrados con la suite.', img='stock/sub-talento.jpg', icon='users', logo='logo-saman-hcm.png'),
@@ -654,28 +669,28 @@ def add(name, title, description, nav, content):
 
 # ---------- SAMAN SOLUTION
 add('saman-solution.html', 'SAMAN SOLUTION | La suite que integra todos los aplicativos SAMAN · SIO',
-    'SAMAN SOLUTION es la suite que integra todos los aplicativos SAMAN: historia clínica, financiero, contable y administrativo, recursos humanos, documentos electrónicos, calidad en salud y RIPS. Toda la operación en una sola solución, con un único proveedor.',
+    'SAMAN SOLUTION es la suite que integra seis subsistemas: asistencial (SAMAN HC), administrativo, financiero y contable (SAMAN FCA), documentos electrónicos (Saman Soft), RIPS y RDA (Saman RIPS/RDA), calidad en salud (Health SQ) y talento humano (SAMAN HCM).',
     'soluciones',
     hero(dict(
         crumbs=crumbs_sol('SAMAN SOLUTION'), img='hero/solution.jpg', pos='50% 35%',
         logo='logo-saman-solution.svg', logo_alt='SAMAN SOLUTION Gestión hospitalaria',
         pill='Gestión hospitalaria',
         h1='Toda la operación de tu institución, <span class="hl-y">en una sola solución</span>',
-        lead='SAMAN SOLUTION es la suite que reúne todos los aplicativos SAMAN: historia clínica, financiero, contable y administrativo, recursos humanos, documentos electrónicos, calidad en salud y RIPS. Toda la operación hospitalaria, con la historia clínica electrónica como eje central y un único proveedor.',
+        lead='SAMAN SOLUTION es la suite que reúne todos los aplicativos SAMAN en seis subsistemas: asistencial, administrativo, financiero y contable, documentos electrónicos, RIPS y RDA, calidad en salud y talento humano. Toda la operación hospitalaria, con la historia clínica electrónica como eje central y un único proveedor.',
         ctas=[btn('Cotiza ya', 'contacto.html', 'yellow'), btn('Conocer los aplicativos', '#suite', 'light', arrow=False)],
         visual=real_visual(
             'hc-diagnostico.jpg', 'SAMAN HC, la historia clínica electrónica de la suite SAMAN SOLUTION', ratio='1366 / 596',
             floats=_f_logo('sfa', _DUR[5], _DEL[5], 'logo-saman-soft.png', 'Saman Soft', 'Documentos electrónicos')
             + _f_logo('sfb', _DUR[0], _DEL[0], 'logo-saman-fca.png', 'Saman FCA', 'Financiero y contable')
             + _f_logo('sfc', _DUR[4], _DEL[4], 'logo-health-sq.png', 'Health SQ', 'Calidad en salud')
-            + _f_logo('sfd', _DUR[3], _DEL[3], 'logo-saman-rips.png', 'Saman RIPS', 'RIPS automáticos'))))
+            + _f_logo('sfd', _DUR[3], _DEL[3], 'logo-saman-rips.png', 'Saman RIPS/RDA', 'RIPS y RDA'))))
     + section(img_panel(
         'panels/solution.jpg', '78% 35%', 'Experiencia',
         '34 años integrando la <span class="hl-y">gestión hospitalaria</span>',
         'Brindamos soluciones integrales para las IPS, en gestión asistencial, financiera y administrativa, con la historia clínica electrónica del paciente como eje central.',
         [('heart-pulse', 'Asistencial', 'Historia clínica electrónica', 'Agendas, enfermería, órdenes médicas y auditoría concurrente.'),
-         ('receipt', 'Comercial y financiero', 'Facturación, cartera y contabilidad', 'Facturación y radicación electrónicas, tesorería y presupuesto.'),
-         ('bar-chart', 'Análisis y reportes', 'Decisiones con datos', 'Módulo gerencial, trazabilidad e indicadores de gestión.')],
+         ('wallet', 'Administrativo y financiero', 'Cartera, contabilidad y tesorería', 'Radicación electrónica, presupuesto, almacén y activos fijos.'),
+         ('receipt', 'Documentos electrónicos', 'Facturación y nómina electrónicas', 'Validadas ante la DIAN, con documento soporte y documento equivalente.')],
         cta=btn('Cotiza ya', 'contacto.html', 'yellow'), tag='Gestión hospitalaria integrada'), 'tight')
     + '<section class="section alt" id="suite"><div class="container">'
     + sec_head('La suite', 'Todos los <span class="hl">SAMAN</span>, integrados en una sola solución',
@@ -696,9 +711,9 @@ add('saman-solution.html', 'SAMAN SOLUTION | La suite que integra todos los apli
         ('logo-health-sq.png', 'Health SQ', 'Calidad en salud · SOGC',
          'Administración, seguimiento y control integral de los sistemas obligatorios de calidad en salud.',
          'hsq-inicio.jpg', ['Habilitación y acreditación', 'Seguridad del paciente', 'Indicadores'], 'health-sq.html'),
-        ('logo-saman-rips.png', 'Saman RIPS', 'RIPS · Resolución 2275',
-         'Consulta, gestión y control de tus RIPS de forma automática, segura y sin errores.',
-         'rips-documentos.jpg', ['Generación automática', 'Resolución 2275', 'Historial de envíos'], 'saman-rips.html'),
+        ('logo-saman-rips.png', 'Saman RIPS/RDA', 'RIPS y RDA · Resolución 2275',
+         'Validación y envío de tus RIPS de forma automática, segura y sin errores, junto con el Resumen Digital de Atención (RDA).',
+         'rips-documentos.jpg', ['Validación y envío de RIPS', 'Resolución 2275', 'RDA'], 'saman-rips.html'),
     ])
     + '</div></section>'
     + hub_section()
@@ -707,35 +722,36 @@ add('saman-solution.html', 'SAMAN SOLUTION | La suite que integra todos los apli
                  'Cada subsistema se integra con los demás y comparte la información de la historia clínica electrónica.')
         + sub_cards([
             ('#17998A', 'heart-pulse', 'Subsistema Asistencial',
-             ['Historia clínica electrónica', 'Registro de enfermería', 'Interoperabilidad', 'Órdenes médicas electrónicas integradas',
-              'Mecanismos de seguridad', 'Historias clínicas por especialidades', 'Citas web', 'Salud móvil', 'Auditoría interna y concurrente'],
-             'stock/sub-asistencial.jpg', '50% 40%'),
-            ('#7B3A8F', 'receipt', 'Subsistema Comercial',
-             ['Control total de la cartera', 'Facturación electrónica', 'Radicación electrónica'],
-             'stock/sub-comercial.jpg', '50% 50%'),
-            ('#0F4C7A', 'wallet', 'Subsistema Financiero',
-             ['Contabilidad', 'Buzón para gestión de facturas', 'Gestión y contratación con proveedores', 'Documento soporte',
-              'Tesorería', 'Seguimiento y control del presupuesto'],
-             'stock/sub-financiero.jpg', '50% 55%'),
-            ('#EB5757', 'bar-chart', 'Subsistema de Análisis y Reportes',
-             ['Trazabilidad de facturación, de inicio a fin', 'Módulo gerencial para análisis de información'],
-             'stock/sub-analisis.jpg', '50% 50%'),
-            ('#F59E1B', 'package', 'Subsistema Administrativo',
-             ['Gestión de almacén', 'Control total de activos fijos'],
-             'stock/sub-administrativo.jpg', '50% 50%'),
-            ('#63C3CC', 'users', 'Subsistema del Talento Humano',
-             ['Nómina electrónica', 'Gestión del talento humano', 'Liquidación de nómina, prenómina y nómina definitiva'],
-             'stock/sub-talento.jpg', '50% 50%'),
+             ['Historia clínica electrónica', 'Registro diario de enfermería', 'Interoperabilidad', 'Órdenes médicas electrónicas integradas',
+              'Mecanismos de seguridad', 'Historias clínicas por especialidades', 'Citas web', 'HC móvil', 'Auditoría interna y concurrente'],
+             'stock/sub-asistencial.jpg', '50% 40%', 'logo-saman-hc.png', 'SAMAN HC'),
+            ('#7B3A8F', 'wallet', 'Subsistema Administrativo, Financiero y Contable',
+             ['Control total de la cartera', 'Radicación electrónica', 'Contabilidad', 'Gestión y contratación con proveedores',
+              'Tesorería', 'Seguimiento y control del presupuesto', 'Gestión de almacén', 'Control total de activos fijos'],
+             'stock/sub-financiero.jpg', '50% 55%', 'logo-saman-fca.png', 'SAMAN FCA'),
+            ('#0F4C7A', 'receipt', 'Subsistema de Documentos Electrónicos',
+             ['Facturación electrónica', 'Nómina electrónica', 'Documento soporte', 'Documento equivalente de servicios públicos',
+              'Buzón electrónico para la gestión de facturas'],
+             'stock/sub-comercial.jpg', '50% 50%', 'logo-saman-soft.png', 'Saman Soft'),
+            ('#EB5757', 'file-text', 'Subsistema RIPS y RDA',
+             ['Validación y envío de RIPS', 'Estructura conforme a la Resolución 2275', 'RDA · Resumen Digital de Atención'],
+             'bg/rips.jpg', '50% 50%', 'logo-saman-rips.png', 'Saman RIPS/RDA'),
+            ('#F59E1B', 'clipboard-check', 'Subsistema de Calidad en Salud',
+             ['Habilitación', 'Acreditación', 'PAMEC', 'Seguridad del paciente'],
+             'bg/health.jpg', '50% 50%', 'logo-health-sq.png', 'Health SQ'),
+            ('#63C3CC', 'users', 'Subsistema de Talento Humano',
+             ['Gestión del talento humano', 'Nómina electrónica', 'Liquidación de nómina, prenómina y nómina definitiva'],
+             'stock/sub-talento.jpg', '50% 50%', 'logo-saman-hcm.png', 'SAMAN HCM'),
         ]), 'alt')
     + section(h_timeline(
         'Por qué SAMAN SOLUTION', 'Una sola solución, un único proveedor',
         'Toda la operación de tu institución trabaja sobre la misma información, de la atención del paciente a los indicadores gerenciales.',
         [('layers', 'Operación', 'Toda la operación integrada',
-          'Lo asistencial, lo comercial, lo financiero, el talento humano y lo administrativo trabajan sobre la misma información.'),
+          'Lo asistencial, lo administrativo y financiero, los documentos electrónicos, los RIPS, la calidad y el talento humano trabajan sobre la misma información.'),
          ('heart-pulse', 'Historia clínica', 'La historia clínica como eje',
           'La atención del paciente alimenta de forma natural la facturación, la cartera y los indicadores.'),
          ('link', 'Ecosistema', 'Se conecta con tu ecosistema',
-          'Se integra con Saman Soft para documentos electrónicos, Health SQ para calidad en salud y Saman RIPS.'),
+          'Se integra con Saman Soft para documentos electrónicos, Health SQ para calidad en salud y Saman RIPS/RDA para RIPS y RDA.'),
          ('award', 'Respaldo', 'Respaldo certificado',
           'Procesos evaluados bajo CMMI-SVC nivel 3, seguridad de la información ISO/IEC 27001 y respaldo tecnológico de Oracle.')]))
     + support_strip('SAMAN SOLUTION', detail='Los clientes de SAMAN HC, SAMAN HCM y SAMAN FCA cuentan con soporte funcional y técnico. ')
@@ -889,18 +905,18 @@ add('health-sq.html', 'Health SQ | Calidad en salud · SIO',
     + cta_band('Lleva la calidad de tu institución al siguiente nivel', 'Agenda una demostración de Health SQ con un asesor de SIO.'))
 
 # ---------- SAMAN RIPS
-add('saman-rips.html', 'Saman RIPS | RIPS automáticos · Resolución 2275 · SIO',
-    'Software en la nube para la consulta, gestión y control de la generación de RIPS de forma automática, segura y sin errores, conforme a la Resolución 2275.',
+add('saman-rips.html', 'Saman RIPS/RDA | RIPS y RDA · Resolución 2275 · SIO',
+    'Software en la nube para la validación y el envío de RIPS de forma automática, segura y sin errores, conforme a la Resolución 2275, junto con el Resumen Digital de Atención (RDA).',
     'soluciones',
     hero(dict(
-        crumbs=crumbs_sol('Saman RIPS'), img='hero/rips.jpg', pos='50% 50%',
-        logo='logo-saman-rips.png', logo_alt='Saman RIPS',
-        pill='RIPS · Resolución 2275',
+        crumbs=crumbs_sol('Saman RIPS/RDA'), img='hero/rips.jpg', pos='50% 50%',
+        logo='logo-saman-rips.png', logo_alt='Saman RIPS · RDA',
+        pill='RIPS · RDA · Resolución 2275',
         h1='RIPS automáticos, seguros y <span class="hl-y">sin errores</span>',
-        lead='¿Confundido con los RIPS? Te lo ponemos fácil. Saman RIPS tiene la solución.',
+        lead='¿Confundido con los RIPS? Te lo ponemos fácil. Saman RIPS/RDA valida y envía tus RIPS, y suma el Resumen Digital de Atención (RDA).',
         ctas=[btn('Solicita una demo gratis', 'contacto.html', 'yellow'), btn('Asesoría gratuita por WhatsApp', WA, 'light', ext=True)],
         visual=real_visual(
-            'rips-hero.jpg', 'Saman RIPS: documentos y opciones de exportación en ZIP, RIPS y CUV',
+            'rips-hero.jpg', 'Saman RIPS/RDA: documentos y opciones de exportación en ZIP, RIPS y CUV',
             _f_dark('sfa', 0, _DUR[5], _DEL[5], 'Historial', '', 'Trazabilidad de envíos', 'Fecha, hora y resultado')
             + _f_item('sfb', 0, _DUR[0], _DEL[0], 'check', 'Resolución 2275', 'Estructura validada', ok=True)
             + _f_item('sfc', 0, _DUR[4], _DEL[4], 'download', 'ZIP · RIPS · CUV', 'Exporta con clic secundario'))))
@@ -910,12 +926,12 @@ add('saman-rips.html', 'Saman RIPS | RIPS automáticos · Resolución 2275 · SI
         'Software en la nube que permite la consulta, gestión y control de la generación de tus RIPS de forma rápida, automática y segura, dando cumplimiento a la Resolución 2275.',
         [('file-text', 'Automático', 'Generación sin errores', 'Archivos RIPS generados y validados de forma automática.'),
          ('clipboard-check', 'Normativo', 'Resolución 2275', 'Estructura y cumplimiento conforme a la norma vigente.'),
-         ('cloud', 'En la nube', 'Información segura', 'Consulta, gestión y control disponibles cuando los necesites.')],
-        cta=btn('Solicita una demo gratis', 'contacto.html', 'yellow'), tag='Saman RIPS'), 'tight')
+         ('award', 'RDA', 'Resumen Digital de Atención', 'El RDA de la atención, en el marco de la interoperabilidad de la historia clínica electrónica.')],
+        cta=btn('Solicita una demo gratis', 'contacto.html', 'yellow'), tag='Saman RIPS/RDA'), 'tight')
     + section(
-        sec_head('Conoce la plataforma', 'Así se ve <span class="hl">Saman RIPS</span> por dentro',
+        sec_head('Conoce la plataforma', 'Así se ve <span class="hl">Saman RIPS/RDA</span> por dentro',
                  'Recorre las pantallas reales de la plataforma: elige una opción y mira cómo funciona.')
-        + tour('Saman RIPS', [
+        + tour('Saman RIPS/RDA', [
             ('file-text', 'Documentos',
              'Consulta todos tus documentos en una sola tabla: tipo, número, código único de validación (CUV), fecha y estado. Filtra por tipo, estado y fechas, o busca un documento.',
              'rips-documentos.jpg', 1.15, '100% 0%'),
@@ -931,7 +947,7 @@ add('saman-rips.html', 'Saman RIPS | RIPS automáticos · Resolución 2275 · SI
             ('users', 'Usuarios y roles',
              'Administra quién accede a la plataforma: busca, agrega y elimina usuarios según su rol.',
              'rips-usuarios.jpg', 1.15, '100% 0%'),
-        ], 'Pantallas reales de Saman RIPS. Haz clic en la imagen para ampliarla.'), 'alt')
+        ], 'Pantallas reales de Saman RIPS/RDA. Haz clic en la imagen para ampliarla.'), 'alt')
     + timeline('Implementación', 'Listo para usar, paso a paso',
                'Un proceso claro para que tu institución genere sus RIPS sin complicaciones.',
                [('search', 'Diagnóstico inicial', 'Revisamos cómo gestionas hoy los RIPS en tu institución.'),
@@ -940,7 +956,7 @@ add('saman-rips.html', 'Saman RIPS | RIPS automáticos · Resolución 2275 · SI
                 ('clipboard-check', 'Pruebas con datos reales', 'Validamos la generación de RIPS con tu información.'),
                 ('check', 'Sistema listo para usar', 'Tu operación queda automatizada y en marcha.')],
                cta=btn('Solicitar demo gratis', 'contacto.html', 'dark'))
-    + support_strip('Saman RIPS')
+    + support_strip('Saman RIPS/RDA')
     + related(['saman-solution', 'saman-soft', 'health-sq'], 'Se integra con', 'Más soluciones para tu institución')
     + cta_band('Deja de preocuparte por los RIPS', 'Escríbenos por WhatsApp para una asesoría gratuita o solicita una demostración.'))
 
@@ -948,7 +964,7 @@ add('saman-rips.html', 'Saman RIPS | RIPS automáticos · Resolución 2275 · SI
 HC_IHCE = 'assets/img/cert/ihce-reconocimiento.webp'
 HC_IHCE_CAP = 'Reconocimiento del Ministerio de Salud y Protección Social (IHCE) a Soluciones Integrales de Oficina SIO S.A.S. · 17 de abril de 2026'
 add('saman-hc.html', 'SAMAN HC | Historia clínica electrónica · SIO',
-    'Historia clínica electrónica de SIO: triage, signos vitales, diagnósticos, órdenes médicas, evolución SOAP, escalas de riesgo e interoperabilidad con el Ministerio de Salud (IHCE). Parte de la suite SAMAN SOLUTION.',
+    'Historia clínica electrónica de SIO: triage, signos vitales, diagnósticos, órdenes médicas, evolución SOAP, escalas de riesgo, SAMAN HC móvil e interoperabilidad con el Ministerio de Salud (IHCE). Parte de la suite SAMAN SOLUTION.',
     'soluciones',
     hero(dict(
         crumbs=crumbs_sol('Saman HC'),
@@ -997,12 +1013,33 @@ add('saman-hc.html', 'SAMAN HC | Historia clínica electrónica · SIO',
          'hc-envio-rda.jpg', 1, '50% 0%'),
     ], 'Pantallas reales de SAMAN HC. Haz clic en la imagen para ampliarla.', ratio='1366 / 596', compact=True)
     + '</div></section>'
+    + '<section class="section" id="hc-movil"><div class="container">'
+    + sec_head('SAMAN HC móvil', 'La historia clínica, <span class="hl">en el celular</span>',
+               'Con SAMAN HC móvil, el equipo asistencial registra y consulta la atención del paciente desde el celular. Recorre las pantallas reales de la aplicación.')
+    + phone_tour('SAMAN HC móvil', [
+        ('layers', 'Menú de la atención',
+         'Cada paciente tiene su menú: órdenes, evolución, procedimientos, control de líquidos, central de aplicaciones, resultados y monitoreo hemodinámico.',
+         'hc-movil-menu.jpg'),
+        ('pen', 'Evolución SOAP',
+         'Registra la evolución, la conducta, el plan y el análisis, la dieta, el tipo de servicio y el diagnóstico.',
+         'hc-movil-evolucion.jpg'),
+        ('file-text', 'Órdenes médicas',
+         'Agrega los medicamentos con su dosis y vía en tres pasos: medicamento, complemento y confirmación.',
+         'hc-movil-orden.jpg'),
+        ('activity', 'Monitoreo hemodinámico',
+         'Registra la escala de dolor, la presión arterial, las frecuencias cardiaca y respiratoria, la saturación, la temperatura y la glucometría.',
+         'hc-movil-monitoreo.jpg'),
+        ('clipboard-check', 'Resultados clínicos',
+         'Consulta los resultados de apoyos diagnósticos, laboratorios, imagenología, endoscopias y patologías.',
+         'hc-movil-resultados.jpg'),
+    ], 'Pantallas reales de SAMAN HC móvil. Haz clic en la pantalla para ampliarla.')
+    + '</div></section>'
     + section(split(
         'Reconocimiento', 'Reconocidos por el <span class="hl">Ministerio de Salud</span>',
         ['El Ministerio de Salud y Protección Social reconoció a SIO por su aporte en la validación de la conformidad técnica de las operaciones del ciclo de vida del Resumen Digital de Atención (RDA) del paciente y de consulta externa, en el software Sio Salud, módulo Historia Clínica, dentro del proyecto de Interoperabilidad de la Historia Clínica Electrónica (IHCE).',
          'Constancia firmada en Bogotá D.C. el 17 de abril de 2026.'],
         None,
-        visual=doc_view(HC_IHCE, HC_IHCE_CAP, 'Reconocimiento del Ministerio de Salud y Protección Social (IHCE) a SIO'), rev=True))
+        visual=doc_view(HC_IHCE, HC_IHCE_CAP, 'Reconocimiento del Ministerio de Salud y Protección Social (IHCE) a SIO'), rev=True), 'alt')
     + section(
         sec_head('Funcionalidades', 'Todo lo asistencial, en una sola historia clínica')
         + feats([
@@ -1013,9 +1050,9 @@ add('saman-hc.html', 'SAMAN HC | Historia clínica electrónica · SIO',
             ('lock', 'Mecanismos de seguridad', 'Medidas para proteger la información clínica.'),
             ('layers', 'Historias por especialidades', 'Historias clínicas adaptadas a cada especialidad.'),
             ('calendar', 'Citas web', 'Asignación de citas por internet.'),
-            ('smartphone', 'Salud móvil', 'Atención y consulta desde dispositivos móviles.'),
+            ('smartphone', 'SAMAN HC móvil', 'Registro y consulta de la atención del paciente desde el celular.'),
             ('clipboard-check', 'Auditoría interna y concurrente', 'Seguimiento y auditoría durante la atención.'),
-        ]), 'alt')
+        ]))
     + support_strip('SAMAN HC')
     + related(['saman-solution', 'saman-fca', 'saman-hcm'], 'Se integra con', 'Más aplicativos de la suite SAMAN SOLUTION')
     + cta_band('Lleva tu historia clínica al siguiente nivel', 'Solicita una demostración de SAMAN HC con un asesor de SIO.'))
@@ -1175,7 +1212,7 @@ add('soluciones.html', 'Soluciones | SIO',
         crumbs=[('Inicio', 'index.html'), ('Soluciones', '')],
         pill='Soluciones',
         h1='Una suite para cada proceso de tu <span class="hl-y">institución</span>',
-        lead='SAMAN SOLUTION es la suite que integra todos tus aplicativos: historia clínica, financiero, contable y administrativo, recursos humanos, documentos electrónicos, calidad en salud y RIPS.',
+        lead='SAMAN SOLUTION es la suite que integra todos tus aplicativos: historia clínica, financiero, contable y administrativo, recursos humanos, documentos electrónicos, calidad en salud, RIPS y RDA.',
         ctas=[btn('Solicitar demo', 'contacto.html', 'yellow')]))
     + section(
         f'''<a class="sol-feature" href="saman-solution.html" data-reveal>
@@ -1183,7 +1220,7 @@ add('soluciones.html', 'Soluciones | SIO',
           <div class="sol-feature-copy">
             <span class="hero-logo"><img src="assets/img/logo-saman-solution.svg" alt="SAMAN SOLUTION"></span>
             <h2>Toda la operación de tu institución, en una sola solución</h2>
-            <p>Gestión asistencial, comercial, financiera, administrativa y de talento humano con la historia clínica electrónica como eje central.</p>
+            <p>Seis subsistemas integrados: asistencial, administrativo-financiero, documentos electrónicos, RIPS y RDA, calidad en salud y talento humano, con la historia clínica electrónica como eje central.</p>
             <span class="link-arrow" style="color:var(--yellow)">Conocer SAMAN SOLUTION {ic("arrow-right")}</span>
           </div><span></span></a>''')
     + section(
@@ -1259,7 +1296,7 @@ TECH = ''.join([
         'Integración total sin terceros',
         '<img class="tl-sio" src="assets/img/logo-sio.svg" alt="SIO" loading="lazy">'
         '<img class="tl-saman" src="assets/img/logo-saman-solution.svg" alt="SAMAN SOLUTION Gestión hospitalaria" loading="lazy">',
-        'SIO integra la operación asistencial, comercial, financiera, administrativa y de talento humano en SAMAN SOLUTION, con un único proveedor para toda la institución.'),
+        'SIO integra en SAMAN SOLUTION los subsistemas asistencial, administrativo-financiero, de documentos electrónicos, de RIPS y RDA, de calidad en salud y de talento humano, con un único proveedor para toda la institución.'),
     _tech_card(
         'Respaldo y escalabilidad global',
         '<img class="tl-oci" src="assets/img/cert/oracle-cloud-infrastructure.png" alt="Oracle Cloud Infrastructure" loading="lazy">'
@@ -1287,6 +1324,10 @@ add('nosotros.html', 'Nosotros | SIO',
         h1='Más de 34 años construyendo <span class="hl-y">confianza</span> en TI',
         lead='Soluciones Integrales de Oficina S.A.S es una organización colombiana, fundada en 1992, que brinda soluciones de valor agregado soportadas en las tecnologías de la información y las comunicaciones.',
         ctas=[btn('Hablar con un asesor', 'contacto.html', 'yellow')]))
+    + section(
+        sec_head('Respaldo', 'Tecnología que <span class="hl">respalda</span> tu operación',
+                 'Integración, infraestructura, cumplimiento y seguridad al nivel que exige el sector salud.')
+        + f'<div class="tech-grid">{TECH}</div>', 'alt')
     + section(split(
         'Quiénes somos', 'Soluciones de valor agregado para la misión de tu organización',
         ['Cubrimos procesos de desarrollo, implementación, soporte, actualización, mantenimiento y operación de soluciones informáticas misionales dentro de las organizaciones.'],
@@ -1312,10 +1353,6 @@ add('nosotros.html', 'Nosotros | SIO',
             ('graduation', 'Formación continua', 'Mantener la organización actualizada mediante la capacitación permanente.'),
             ('wallet', 'Viabilidad financiera', 'Lograr la viabilidad financiera de la organización.'),
         ], cols=4))
-    + section(
-        sec_head('Respaldo', 'Tecnología que <span class="hl">respalda</span> tu operación',
-                 'Integración, infraestructura, cumplimiento y seguridad al nivel que exige el sector salud.')
-        + f'<div class="tech-grid">{TECH}</div>', 'alt')
     + '''<section class="about" style="margin-block:clamp(12px,2vw,28px)"><div class="panel-dark"><div class="panel-glow alt" aria-hidden="true"></div>
         <div class="container about-grid">
           <div class="about-copy">
@@ -1336,7 +1373,7 @@ HORARIO = '8:00 a. m. – 12:00 m. y 2:00 – 5:30 p. m.'
 
 # (monograma, nombre, etiqueta, color, con ticket electrónico)
 SOPORTE_SW = [
-    ('logo-saman-rips.png', 'Saman RIPS', 'RIPS · Resolución 2275', '#17998A', True),
+    ('logo-saman-rips.png', 'Saman RIPS/RDA', 'RIPS y RDA · Resolución 2275', '#17998A', True),
     ('logo-health-sq.png', 'Health SQ', 'Calidad en salud · SOGC', '#0F4C7A', True),
     ('logo-saman-hc.png', 'SAMAN HC', 'Historia clínica electrónica', '#7B3A8F', True),
     ('logo-saman-hcm.png', 'SAMAN HCM', 'Gestión de recursos humanos', '#EB5757', True),
@@ -1364,12 +1401,12 @@ def _sp_card(logo, name, tag, color, ready, delay):
 PORTAL = ('<div class="sp-portal" data-reveal style="--d:.1s">'
           f'<div class="spp-head"><span class="f-ico">{ic("ticket")}</span><div><span class="mono">Ticket electrónico</span><b>The Bug Genie</b></div></div>'
           '<p>Registra tus solicitudes de soporte funcional y técnico para estas soluciones:</p>'
-          '<ul class="spp-chips"><li>Saman RIPS</li><li>Health SQ</li><li>SAMAN HC</li><li>SAMAN HCM</li><li>SAMAN FCA</li></ul>'
+          '<ul class="spp-chips"><li>Saman RIPS/RDA</li><li>Health SQ</li><li>SAMAN HC</li><li>SAMAN HCM</li><li>SAMAN FCA</li></ul>'
           f'<div class="spp-hours">{ic("clock")}<span>{HORARIO}</span></div>'
           + btn('Ingresar al ticket electrónico', SUPPORT, 'yellow', ext=True) + '</div>')
 
 add('soporte.html', 'Soporte | SIO',
-    'Soporte funcional y técnico para los clientes de SIO: ticket electrónico The Bug Genie para Saman RIPS, Health SQ, SAMAN HC, SAMAN HCM y SAMAN FCA. Saman Soft, próximamente.',
+    'Soporte funcional y técnico para los clientes de SIO: ticket electrónico The Bug Genie para Saman RIPS/RDA, Health SQ, SAMAN HC, SAMAN HCM y SAMAN FCA. Saman Soft, próximamente.',
     'soporte',
     hero(dict(
         crumbs=[('Inicio', 'index.html'), ('Soporte', '')],
@@ -1421,7 +1458,7 @@ FORM = '''<form class="form-card" data-form novalidate>
               <option>Saman HCM · Gestión de recursos humanos</option>
               <option>Saman Soft · Facturación y nómina electrónica</option>
               <option>Health SQ · Calidad en salud</option>
-              <option>Saman RIPS</option>
+              <option>Saman RIPS/RDA · RIPS y RDA</option>
             </select>
           </label>
           <label class="field"><span>Mensaje</span><textarea id="f-mensaje" name="mensaje" rows="4" placeholder="Cuéntanos brevemente qué necesitas"></textarea></label>

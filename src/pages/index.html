@@ -140,23 +140,23 @@
             <b>Historia clínica electrónica</b>
           </div>
 
-          <button class="node is-active" role="tab" id="tab-asistencial" aria-controls="pane-asistencial" aria-selected="true" data-angle="-90" data-key="asistencial" style="--c:#17998A">
-            <span class="ni"><svg class="ic"><use href="#i-heart-pulse"/></svg></span>Asistencial
+          <button class="node is-active" role="tab" id="tab-asistencial" aria-controls="pane-asistencial" aria-selected="true" data-angle="-150" data-key="asistencial" data-name="Asistencial" style="--c:#17998A">
+            <span class="ni"><svg class="ic"><use href="#i-heart-pulse"/></svg></span><span class="nl"><b>Asistencial</b><small>SAMAN HC</small></span>
           </button>
-          <button class="node" role="tab" id="tab-comercial" aria-controls="pane-comercial" aria-selected="false" tabindex="-1" data-angle="-30" data-key="comercial" style="--c:#7B3A8F">
-            <span class="ni"><svg class="ic"><use href="#i-receipt"/></svg></span>Comercial
+          <button class="node" role="tab" id="tab-fca" aria-controls="pane-fca" aria-selected="false" tabindex="-1" data-angle="-90" data-key="fca" data-name="Administrativo, financiero y contable" style="--c:#7B3A8F">
+            <span class="ni"><svg class="ic"><use href="#i-wallet"/></svg></span><span class="nl"><b>Administrativo, financiero<br>y contable</b><small>SAMAN FCA</small></span>
           </button>
-          <button class="node" role="tab" id="tab-financiero" aria-controls="pane-financiero" aria-selected="false" tabindex="-1" data-angle="30" data-key="financiero" style="--c:#0F4C7A">
-            <span class="ni"><svg class="ic"><use href="#i-wallet"/></svg></span>Financiero
+          <button class="node" role="tab" id="tab-documentos" aria-controls="pane-documentos" aria-selected="false" tabindex="-1" data-angle="-30" data-key="documentos" data-name="Documentos electrónicos" style="--c:#0F4C7A">
+            <span class="ni"><svg class="ic"><use href="#i-receipt"/></svg></span><span class="nl"><b>Documentos<br>electrónicos</b><small>Saman Soft</small></span>
           </button>
-          <button class="node" role="tab" id="tab-analisis" aria-controls="pane-analisis" aria-selected="false" tabindex="-1" data-angle="90" data-key="analisis" style="--c:#EB5757">
-            <span class="ni"><svg class="ic"><use href="#i-bar-chart"/></svg></span>Análisis y Reportes
+          <button class="node" role="tab" id="tab-rips" aria-controls="pane-rips" aria-selected="false" tabindex="-1" data-angle="30" data-key="rips" data-name="RIPS y RDA" style="--c:#EB5757">
+            <span class="ni"><svg class="ic"><use href="#i-file-text"/></svg></span><span class="nl"><b>RIPS y RDA</b><small>Saman RIPS/RDA</small></span>
           </button>
-          <button class="node" role="tab" id="tab-administrativo" aria-controls="pane-administrativo" aria-selected="false" tabindex="-1" data-angle="150" data-key="administrativo" style="--c:#F59E1B">
-            <span class="ni"><svg class="ic"><use href="#i-package"/></svg></span>Administrativo
+          <button class="node" role="tab" id="tab-calidad" aria-controls="pane-calidad" aria-selected="false" tabindex="-1" data-angle="90" data-key="calidad" data-name="Calidad en salud" style="--c:#F59E1B">
+            <span class="ni"><svg class="ic"><use href="#i-clipboard-check"/></svg></span><span class="nl"><b>Calidad en salud</b><small>Health SQ</small></span>
           </button>
-          <button class="node" role="tab" id="tab-talento" aria-controls="pane-talento" aria-selected="false" tabindex="-1" data-angle="210" data-key="talento" style="--c:#63C3CC">
-            <span class="ni"><svg class="ic"><use href="#i-users"/></svg></span>Talento Humano
+          <button class="node" role="tab" id="tab-talento" aria-controls="pane-talento" aria-selected="false" tabindex="-1" data-angle="150" data-key="talento" data-name="Talento humano" style="--c:#63C3CC">
+            <span class="ni"><svg class="ic"><use href="#i-users"/></svg></span><span class="nl"><b>Talento humano</b><small>SAMAN HCM</small></span>
           </button>
         </div>
 
@@ -165,40 +165,42 @@
 
           <div class="pane is-active" role="tabpanel" id="pane-asistencial" aria-labelledby="tab-asistencial" style="--c:#17998A">
             <div class="pane-head"><span class="pane-ic"><svg class="ic"><use href="#i-heart-pulse"/></svg></span><div><span class="mono">Subsistema</span><h3>Asistencial</h3></div><span class="pane-count"><b>13</b> módulos</span></div>
+            <a class="pane-app" href="saman-hc.html"><span class="pane-logo"><img src="assets/img/logo-saman-hc.png" alt="SAMAN HC" loading="lazy"></span><span class="pane-go">Conocer SAMAN HC <svg class="ic"><use href="#i-arrow-right"/></svg></span></a>
             <p>Toda la atención del paciente, desde la cita hasta el resultado diagnóstico, con la historia clínica electrónica como eje.</p>
-            <ul class="mods">
-              <li>Historia clínica electrónica</li><li>Registro diario de enfermería</li><li>Administración de cuentas</li><li>Administración de quirófanos</li>
-              <li>Resultados de apoyo diagnóstico</li><li>Administración de agendas</li><li>Autorizaciones</li><li>Auditoría interna</li>
-              <li>Auditoría concurrente</li><li>Listas de llegada</li><li>Citas web</li><li>H.C.E. móvil</li><li>Atención al usuario (PQR)</li>
-            </ul>
+            <ul class="mods"><li>Historia clínica electrónica</li><li>Registro diario de enfermería</li><li>Administración de cuentas</li><li>Administración de quirófanos</li><li>Resultados de apoyo diagnóstico</li><li>Administración de agendas</li><li>Autorizaciones</li><li>Auditoría interna</li><li>Auditoría concurrente</li><li>Listas de llegada</li><li>Citas web</li><li>HC móvil</li><li>Atención al usuario (PQR)</li></ul>
           </div>
 
-          <div class="pane" role="tabpanel" id="pane-comercial" aria-labelledby="tab-comercial" style="--c:#7B3A8F" hidden>
-            <div class="pane-head"><span class="pane-ic"><svg class="ic"><use href="#i-receipt"/></svg></span><div><span class="mono">Subsistema</span><h3>Comercial</h3></div><span class="pane-count"><b>3</b> módulos</span></div>
-            <p>Cartera, facturación y radicación electrónicas conectadas directamente con la atención prestada.</p>
-            <ul class="mods"><li>Cartera</li><li>Facturación electrónica</li><li>Radicación electrónica</li></ul>
+          <div class="pane" role="tabpanel" id="pane-fca" aria-labelledby="tab-fca" style="--c:#7B3A8F" hidden>
+            <div class="pane-head"><span class="pane-ic"><svg class="ic"><use href="#i-wallet"/></svg></span><div><span class="mono">Subsistema</span><h3>Administrativo, financiero y contable</h3></div><span class="pane-count"><b>8</b> módulos</span></div>
+            <a class="pane-app" href="saman-fca.html"><span class="pane-logo"><img src="assets/img/logo-saman-fca.png" alt="SAMAN FCA" loading="lazy"></span><span class="pane-go">Conocer SAMAN FCA <svg class="ic"><use href="#i-arrow-right"/></svg></span></a>
+            <p>La cartera, la contabilidad, la tesorería y el presupuesto, junto con el almacén y los activos fijos, en un mismo flujo de información.</p>
+            <ul class="mods"><li>Cartera</li><li>Radicación electrónica</li><li>Almacén</li><li>Activos fijos</li><li>Contabilidad</li><li>Proveedores</li><li>Tesorería</li><li>Presupuesto</li></ul>
           </div>
 
-          <div class="pane" role="tabpanel" id="pane-financiero" aria-labelledby="tab-financiero" style="--c:#0F4C7A" hidden>
-            <div class="pane-head"><span class="pane-ic"><svg class="ic"><use href="#i-wallet"/></svg></span><div><span class="mono">Subsistema</span><h3>Financiero</h3></div><span class="pane-count"><b>4</b> módulos</span></div>
-            <p>Contabilidad, proveedores, tesorería y presupuesto en un mismo flujo de información.</p>
-            <ul class="mods"><li>Contabilidad</li><li>Proveedores</li><li>Tesorería</li><li>Presupuesto</li></ul>
+          <div class="pane" role="tabpanel" id="pane-documentos" aria-labelledby="tab-documentos" style="--c:#0F4C7A" hidden>
+            <div class="pane-head"><span class="pane-ic"><svg class="ic"><use href="#i-receipt"/></svg></span><div><span class="mono">Subsistema</span><h3>Documentos electrónicos</h3></div><span class="pane-count"><b>6</b> módulos</span></div>
+            <a class="pane-app" href="saman-soft.html"><span class="pane-logo"><img src="assets/img/logo-saman-soft.png" alt="Saman Soft" loading="lazy"></span><span class="pane-go">Conocer Saman Soft <svg class="ic"><use href="#i-arrow-right"/></svg></span></a>
+            <p>Facturación, nómina y demás documentos electrónicos validados ante la DIAN, desde una plataforma en la nube.</p>
+            <ul class="mods"><li>Facturación electrónica</li><li>Nómina electrónica</li><li>Documento soporte</li><li>Documento equivalente</li><li>Servicios públicos</li><li>Buzón electrónico</li></ul>
           </div>
 
-          <div class="pane" role="tabpanel" id="pane-analisis" aria-labelledby="tab-analisis" style="--c:#EB5757" hidden>
-            <div class="pane-head"><span class="pane-ic"><svg class="ic"><use href="#i-bar-chart"/></svg></span><div><span class="mono">Subsistema</span><h3>Análisis y Reportes</h3></div><span class="pane-count"><b>3</b> módulos</span></div>
-            <p>Información gerencial para decidir con datos: trazabilidad de los procesos e indicadores de gestión.</p>
-            <ul class="mods"><li>Módulo gerencial</li><li>Trazabilidad de procesos</li><li>Indicadores de gestión</li></ul>
+          <div class="pane" role="tabpanel" id="pane-rips" aria-labelledby="tab-rips" style="--c:#EB5757" hidden>
+            <div class="pane-head"><span class="pane-ic"><svg class="ic"><use href="#i-file-text"/></svg></span><div><span class="mono">Subsistema</span><h3>RIPS y RDA</h3></div><span class="pane-count"><b>2</b> módulos</span></div>
+            <a class="pane-app" href="saman-rips.html"><span class="pane-logo"><img src="assets/img/logo-saman-rips.png" alt="Saman RIPS/RDA" loading="lazy"></span><span class="pane-go">Conocer Saman RIPS/RDA <svg class="ic"><use href="#i-arrow-right"/></svg></span></a>
+            <p>Validación y envío de los RIPS conforme a la Resolución 2275, y el Resumen Digital de Atención (RDA).</p>
+            <ul class="mods"><li>Validación y envío de RIPS</li><li>RDA · Resumen Digital de Atención</li></ul>
           </div>
 
-          <div class="pane" role="tabpanel" id="pane-administrativo" aria-labelledby="tab-administrativo" style="--c:#F59E1B" hidden>
-            <div class="pane-head"><span class="pane-ic"><svg class="ic"><use href="#i-package"/></svg></span><div><span class="mono">Subsistema</span><h3>Administrativo</h3></div><span class="pane-count"><b>2</b> módulos</span></div>
-            <p>Control de los recursos físicos de la institución.</p>
-            <ul class="mods"><li>Almacén</li><li>Activos fijos</li></ul>
+          <div class="pane" role="tabpanel" id="pane-calidad" aria-labelledby="tab-calidad" style="--c:#F59E1B" hidden>
+            <div class="pane-head"><span class="pane-ic"><svg class="ic"><use href="#i-clipboard-check"/></svg></span><div><span class="mono">Subsistema</span><h3>Calidad en salud</h3></div><span class="pane-count"><b>4</b> módulos</span></div>
+            <a class="pane-app" href="health-sq.html"><span class="pane-logo"><img src="assets/img/logo-health-sq.png" alt="Health SQ" loading="lazy"></span><span class="pane-go">Conocer Health SQ <svg class="ic"><use href="#i-arrow-right"/></svg></span></a>
+            <p>Administración, seguimiento y control de los sistemas obligatorios de calidad en salud.</p>
+            <ul class="mods"><li>Habilitación</li><li>Acreditación</li><li>PAMEC</li><li>Seguridad del paciente</li></ul>
           </div>
 
           <div class="pane" role="tabpanel" id="pane-talento" aria-labelledby="tab-talento" style="--c:#63C3CC" hidden>
-            <div class="pane-head"><span class="pane-ic"><svg class="ic"><use href="#i-users"/></svg></span><div><span class="mono">Subsistema</span><h3>Talento Humano</h3></div><span class="pane-count"><b>2</b> módulos</span></div>
+            <div class="pane-head"><span class="pane-ic"><svg class="ic"><use href="#i-users"/></svg></span><div><span class="mono">Subsistema</span><h3>Talento humano</h3></div><span class="pane-count"><b>2</b> módulos</span></div>
+            <a class="pane-app" href="saman-hcm.html"><span class="pane-logo"><img src="assets/img/logo-saman-hcm.png" alt="SAMAN HCM" loading="lazy"></span><span class="pane-go">Conocer SAMAN HCM <svg class="ic"><use href="#i-arrow-right"/></svg></span></a>
             <p>Gestión del talento humano y nómina electrónica, integradas con el resto de la operación de la institución.</p>
             <ul class="mods"><li>Sistema de gestión de talento humano</li><li>Nómina electrónica</li></ul>
           </div>
@@ -317,13 +319,13 @@
           <img class="p-bg" src="assets/img/bg/rips.jpg" alt="" loading="lazy" style="--pos:50% 50%">
           <span class="p-shade" aria-hidden="true"></span>
           <div class="p-top">
-            <span class="p-logo"><img src="assets/img/logo-saman-rips.png" alt="Saman RIPS"></span>
+            <span class="p-logo"><img src="assets/img/logo-saman-rips.png" alt="Saman RIPS/RDA"></span>
             <span class="p-integ"><svg class="ic"><use href="#i-link"/></svg>Integrado</span>
           </div>
           <div class="p-copy">
-            <span class="p-tag">RIPS · Resolución 2275</span>
+            <span class="p-tag">RIPS y RDA · Resolución 2275</span>
             <h3>RIPS automáticos y sin errores</h3>
-            <p>Genera y controla tus RIPS en la nube.</p>
+            <p>Valida y envía tus RIPS en la nube, junto con el RDA.</p>
           </div>
           <span class="p-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow-up-right"/></svg></span>
         </a>
@@ -375,7 +377,7 @@
       <div class="stat">
         <div class="stat-n"><span data-count="6">0</span></div>
         <b>subsistemas integrados</b>
-        <p>Asistencial, comercial, financiero, talento humano, administrativo y análisis.</p>
+        <p>Asistencial, administrativo-financiero, documentos electrónicos, RIPS y RDA, calidad en salud y talento humano.</p>
       </div>
       <div class="stat">
         <div class="stat-n"><span data-count="10">0</span><i>años</i></div>
@@ -542,7 +544,7 @@
       </div>
       <div class="acc-item">
         <button type="button" class="acc-q" aria-expanded="false"><span>¿Qué subsistemas incluye?</span><i><svg class="ic"><use href="#i-plus"/></svg></i></button>
-        <div class="acc-a"><div><p>Seis subsistemas integrados: Asistencial, Comercial, Financiero, Talento Humano, Administrativo y Análisis y Reportes. Juntos cubren desde la historia clínica y las agendas hasta la facturación, la tesorería, la nómina electrónica, el almacén y los indicadores gerenciales.</p></div></div>
+        <div class="acc-a"><div><p>Seis subsistemas integrados: Asistencial (SAMAN HC); Administrativo, financiero y contable (SAMAN FCA); Documentos electrónicos (Saman Soft); RIPS y RDA (Saman RIPS/RDA); Calidad en salud (Health SQ), y Talento humano (SAMAN HCM). Juntos cubren desde la historia clínica y las agendas hasta la cartera, la facturación electrónica, los RIPS, la calidad y la nómina.</p></div></div>
       </div>
       <div class="acc-item">
         <button type="button" class="acc-q" aria-expanded="false"><span>¿SIO es proveedor tecnológico autorizado por la DIAN?</span><i><svg class="ic"><use href="#i-plus"/></svg></i></button>
@@ -600,7 +602,7 @@
             <option>Saman HCM · Gestión de recursos humanos</option>
             <option>Saman Soft · Facturación y nómina electrónica</option>
             <option>Health SQ · Calidad en salud</option>
-            <option>Saman RIPS</option>
+            <option>Saman RIPS/RDA · RIPS y RDA</option>
           </select>
         </label>
         <label class="field"><span>Mensaje</span><textarea id="f-mensaje" name="mensaje" rows="3" placeholder="Cuéntanos brevemente qué necesitas"></textarea></label>
