@@ -1458,8 +1458,8 @@ add('nosotros.html', 'Nosotros | SIO',
             <h2 data-reveal style="--d:.06s">Procesos <span class="hl-y">certificados</span> y respaldo de clase mundial</h2>
             <p data-reveal style="--d:.12s">Evaluados bajo el modelo CMMI nivel III e IT Mark, con un sistema de gestión de seguridad de la información certificado y la membresía de Oracle Partner Network.</p>
             <div class="doc-links" data-reveal style="--d:.18s">
-              <a class="doc-link" href="https://sio.com.co/wp-content/uploads/2025/10/PO-SI-01-POLITICA-Y-OBJETIVOS-DEL-SGSI-3-1-2.pdf" target="_blank" rel="noopener"><span class="f-ico">''' + ic('lock') + '''</span><span><b>Sistema de gestión de seguridad de la información</b><small>Política y objetivos del SGSI (PDF)</small></span>''' + ic('arrow-up-right') + '''</a>
-              <a class="doc-link" href="https://sio.com.co/wp-content/uploads/2025/10/SOLUCIONES_INTEGRALES_DE_OFICINA_27K_V2-1.pdf" target="_blank" rel="noopener"><span class="f-ico">''' + ic('award') + '''</span><span><b>Certificado de calidad</b><small>ISO/IEC 27001 (PDF)</small></span>''' + ic('arrow-up-right') + '''</a>
+              <a class="doc-link" href="assets/docs/PO-SI-01-POLITICA-Y-OBJETIVOS-DEL-SGSI-3-1-2.pdf" target="_blank" rel="noopener"><span class="f-ico">''' + ic('lock') + '''</span><span><b>Sistema de gestión de seguridad de la información</b><small>Política y objetivos del SGSI (PDF)</small></span>''' + ic('arrow-up-right') + '''</a>
+              <a class="doc-link" href="assets/docs/SOLUCIONES_INTEGRALES_DE_OFICINA_27K_V2-1.pdf" target="_blank" rel="noopener"><span class="f-ico">''' + ic('award') + '''</span><span><b>Certificado de calidad</b><small>ISO/IEC 27001 (PDF)</small></span>''' + ic('arrow-up-right') + '''</a>
             </div>
           </div>
           <div data-reveal style="--d:.1s"><div class="cert-shot"><img src="assets/img/certificaciones.svg" alt="Certificaciones de SIO: CMMI, ISO/IEC 27001 e IT Mark, Oracle Partner Network"></div></div>

@@ -1,5 +1,6 @@
 <?php
-/* SIO · recibe el formulario del sitio y lo envía por correo. Compatible con PHP 7.4+.
+/* SIO · recibe el formulario del sitio y lo envía por correo. Compatible con PHP 7.4 a 8.4 (sin avisos de
+   funciones obsoletas en 8.1–8.4). Es el único archivo PHP del sitio: el resto es HTML, CSS y JS estáticos.
    package.py reemplaza __DESTINO__ y __REMITENTE__ al empaquetar. */
 
 header('Content-Type: application/json; charset=utf-8');
@@ -18,9 +19,10 @@ function responder($codigo, $datos)
 function limpiar($valor, $max, $multilinea = false)
 {
     $valor = trim((string) $valor);
-    $valor = $multilinea ? preg_replace("/\r\n?/", "\n", $valor) : preg_replace('/\s+/', ' ', $valor);
-    $valor = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', $valor);
-    return mb_substr($valor, 0, $max, 'UTF-8');
+    $valor = (string) ($multilinea ? preg_replace("/\r\n?/", "\n", $valor) : preg_replace('/\s+/', ' ', $valor));
+    $valor = (string) preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', $valor);
+    // mbstring viene activo en casi todos los hosting; si faltara, se recorta por bytes en vez de fallar
+    return function_exists('mb_substr') ? mb_substr($valor, 0, $max, 'UTF-8') : substr($valor, 0, $max);
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {

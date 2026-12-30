@@ -30,6 +30,7 @@ BASE = f'https://{DOMINIO}'
 
 # URLs del WordPress anterior -> página equivalente del sitio nuevo (301, conserva el posicionamiento)
 REDIRECCIONES = [
+    (r'^wp-content/uploads/2025/10/(.+\.pdf)$', '/assets/docs/$1'),  # los 2 PDF ahora viven dentro del sitio nuevo
     (r'^compania/?$', '/nosotros'),
     (r'^politica-de-sgsi/?$', '/nosotros'),
     (r'^saman-hc-movil/?$', '/saman-hc#hc-movil'),

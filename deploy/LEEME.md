@@ -4,7 +4,7 @@ Estado de partida (revisado el 2026-12-30, solo lectura):
 - El sitio actual es **WordPress** (LiteSpeed, PHP 7.4) y **todavía tiene spam inyectado** (texto de casino en polaco en el home). Por eso se **reemplaza limpio**, no se sube «encima».
 - DNS en **GoDaddy** (`ns47/ns48.domaincontrol.com`), correo en **Google Workspace** (MX de Google), registro A → `190.8.176.86`. **No se toca el DNS ni el correo.**
 - Hay un subdominio `tbg.sio.com.co` (The Bug Genie, soporte) que **no se debe tocar**.
-- El sitio nuevo enlaza dos PDF que viven en el WordPress: `wp-content/uploads/2025/10/PO-SI-01-POLITICA-Y-OBJETIVOS-DEL-SGSI-3-1-2.pdf` (50 KB) y `…/SOLUCIONES_INTEGRALES_DE_OFICINA_27K_V2-1.pdf` (460 KB). Están en el pie de todas las páginas: hay que conservar esa carpeta.
+- Los dos PDF del pie (política del SGSI y certificado ISO/IEC 27001) ya viven **dentro del sitio nuevo** (`assets/docs/`): no queda nada que conservar del WordPress. Las direcciones viejas de esos PDF (`/wp-content/uploads/2025/10/…`) redirigen a las nuevas.
 
 ## 1. Generar el paquete
 ```powershell
@@ -26,10 +26,10 @@ cPanel → **Backup** → *Descargar una copia completa de la cuenta* (o *Backup
 3. Abrir `https://sio.com.co/_nuevo/` y revisar páginas, imágenes y el formulario (el envío real lo prueba el correo que llegue).
 
 ## 5. Salir a producción
-1. Mover **`wp-content/uploads/2025/10/`** (los 2 PDF) a una carpeta segura y devolverla después; o, si se prefiere, pedir que Claude los incorpore al sitio como `assets/docs/` (requiere descargarlos del sitio actual).
-2. Eliminar **todo el WordPress** de `public_html` (`wp-admin`, `wp-includes`, `wp-content`, todos los `wp-*.php`, `index.php`, `.htaccess` viejo, etc.), **sin tocar** las carpetas de subdominios (p. ej. la de `tbg`), `cgi-bin`, `.well-known` ni `_nuevo`. Revisar también archivos `.php` extraños: el spam suele venir con puertas traseras.
+1. Asegurarse de tener el **respaldo** del paso 3 (después de borrar no hay vuelta atrás).
+2. Eliminar **todo el WordPress** de `public_html` (`wp-admin`, `wp-includes`, `wp-content`, todos los `wp-*.php`, `index.php`, `.htaccess` viejo, etc.; no se conserva nada), **sin tocar** las carpetas de subdominios (p. ej. la de `tbg`), `cgi-bin`, `.well-known` ni `_nuevo`. Revisar también archivos `.php` extraños: el spam suele venir con puertas traseras.
 3. Mover el contenido de `_nuevo` a `public_html` (incluido el `.htaccess`, que es un archivo oculto: activar «Mostrar archivos ocultos») y borrar `_nuevo`.
-4. Devolver `wp-content/uploads/2025/10/` con sus 2 PDF.
+4. **Versión de PHP (8.2 o superior).** El sitio es estático; solo `enviar.php` usa PHP y está probado por lectura para 7.4–8.4. Al reemplazar el `.htaccess` viejo se pierde el bloque que cPanel escribe para elegir la versión, así que: cPanel → **MultiPHP Manager** → marcar `sio.com.co` → elegir **PHP 8.2 o 8.3** → *Aplicar* (cPanel vuelve a escribir ese bloque en el `.htaccess`). Luego, en **Seleccionar versión de PHP / Extensiones**, comprobar que `mbstring` esté activa (lo está por defecto).
 5. **Cambiar todas las contraseñas** (cPanel, FTP, base de datos, correo del administrador) y eliminar la base de datos de WordPress tras confirmar el respaldo: la intrusión pudo entrar por ahí.
 
 ## 6. Verificación posterior
