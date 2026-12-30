@@ -1583,6 +1583,18 @@ add('contacto.html', 'Contacto | SIO',
         f'<a class="info-card dark" href="{SUPPORT}" target="_blank" rel="noopener"><span class="f-ico">{ic("life-buoy")}</span><div><b>¿Ya eres cliente? Soporte {ic("arrow-up-right")}</b><span>Abre un ticket en el sistema electrónico de SIO.</span><small>8:00 a. m. – 12:00 m. y 2:00 – 5:30 p. m.</small></div></a>'
         '</div></div>'))
 
+# ---------- 404 (el hosting la muestra en cualquier ruta que no exista; deploy/package.py la deja con rutas absolutas)
+add('404.html', 'Página no encontrada | SIO',
+    'La página que buscas no existe o cambió de lugar. Vuelve al inicio o conoce las soluciones SAMAN de SIO.',
+    '',
+    hero(dict(
+        crumbs=[('Inicio', 'index.html'), ('Página no encontrada', '')],
+        pill='Error 404',
+        h1='No encontramos <span class="hl-y">esta página</span>',
+        lead='Puede que el enlace haya cambiado: renovamos el sitio de SIO. Vuelve al inicio o recorre las soluciones SAMAN para encontrar lo que buscas.',
+        ctas=[btn('Volver al inicio', 'index.html', 'yellow'), btn('Ver las soluciones', 'soluciones.html', 'light')]))
+    + related(['saman-solution', 'saman-hc', 'saman-soft'], 'Te puede interesar', 'Conoce las soluciones de SIO'))
+
 # ------------------------------------------------------------------ ensamblado
 SHELL = '''<!doctype html>
 <html lang="es">

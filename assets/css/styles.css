@@ -1757,3 +1757,7 @@ body.lb-lock { overflow: hidden; }
   .cb-road b { font-size: .8125rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cb-float, .pill-dev::before, .cb-head small i, .cb-road .is-now i::after { animation: none !important; } }
+
+/* Formulario: aviso si el envío falla (producción) */
+.form-error { margin: 0; padding: 10px 14px; border-radius: 12px; font-size: .875rem; line-height: 1.45; color: #B42318; background: #FEF3F2; border: 1px solid #FECDCA; }
+.form-error[hidden] { display: none; }

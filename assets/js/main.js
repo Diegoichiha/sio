@@ -561,14 +561,31 @@
     setTimeout(() => wa.classList.remove('is-hint'), 8600);
   }
 
-  /* ---------- Formulario (maqueta: sin backend) ---------- */
-  const form = $('[data-form]');
-  if (form) {
-    form.addEventListener('submit', e => {
+  /* ---------- Formularios: con data-endpoint se envían a enviar.php (producción); sin él, es maqueta ---------- */
+  $$('[data-form]').forEach(form => {
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
+      const btn = $('[type="submit"]', form);
+      let err = $('.form-error', form);
+      if (err) err.hidden = true;
+      const endpoint = form.dataset.endpoint;
+      if (endpoint) {
+        btn.disabled = true;
+        try {
+          const r = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          const j = await r.json();
+          if (!r.ok || !j.ok) throw new Error(j.error || 'envio');
+        } catch (_) {
+          if (!err) { err = document.createElement('p'); err.className = 'form-error'; err.setAttribute('role', 'alert'); btn.after(err); }
+          err.textContent = 'No pudimos enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp o al +57 300 677 0106.';
+          err.hidden = false; btn.disabled = false;
+          return;
+        }
+        btn.disabled = false;
+      }
       $('.form-ok', form).hidden = false;
       form.reset();
     });
-  }
+  });
 })();

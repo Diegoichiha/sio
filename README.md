@@ -68,6 +68,10 @@ Botón fijo abajo a la derecha en todas las páginas (`src/partials/footer.html`
 - La ventana de chat es una **demostración ilustrativa con datos ficticios**: se anima sola al verla (saludo → validación de identidad → próxima cita → órdenes) y luego deja probar las consultas de ejemplo; el botón de la cabecera la repite. Los guiones están en `<template data-step>` dentro de `chatbot_demo()`; las fechas se calculan desde el día de visita (siempre días hábiles), para que nunca se vean vencidas. Con «movimiento reducido» se muestra sin animación.
 - «Estado del proyecto»: Concepto (listo) → Desarrollo (en curso) → Lanzamiento (próximamente).
 
+## Producción (migración a cPanel)
+- Paquete listo para subir: `python deploy/package.py` → `deploy/sio-sitio-produccion.zip` (con `.htaccess`, redirecciones 301 desde las URLs del WordPress anterior, `robots.txt`, `sitemap.xml`, `404.html`, canonical/Open Graph y `enviar.php` para los formularios). Guía paso a paso y bloqueadores: `deploy/LEEME.md`.
+- Los formularios usan `data-endpoint="enviar.php"` solo en el paquete de producción; en GitHub Pages siguen como maqueta.
+
 ## Pendientes de validar con SIO
 - Asistente virtual de SAMAN HC: canal (web, WhatsApp, app), nombre del asistente, fecha estimada de lanzamiento y si la validación de identidad y los estados de las órdenes que muestra la demo corresponden a lo que se está construyendo.
 - WhatsApp: `+57 318 506 7331` (dato del sitio anterior; el doc nuevo solo trae el teléfono 300 677 0106).
